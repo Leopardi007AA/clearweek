@@ -100,7 +100,7 @@ export default function TeacherCalendar({ classData, setClassData, isDemo, langu
     finally { setBusy(false); }
   }
 
-  async function applyOptimization(next: Assessment[]) {
+  async function applyOptimization(next: Assessment[]): Promise<boolean> {
     const previous = classData.assessments.map((item) => ({ ...item }));
     try {
       if (isDemo) setClassData((current) => current ? { ...current, assessments: next.map((item) => ({ ...item })) } : current);
@@ -121,7 +121,8 @@ export default function TeacherCalendar({ classData, setClassData, isDemo, langu
         setClassData(updated);
       }
       onToast(t("fix.done", { n: next.filter((item) => previous.find((old) => old.id === item.id)?.date !== item.date).length }), t("fix.undo"), () => { void restoreAssessments(previous); }, 10000);
-    } catch { onToast(t("error.generic")); }
+      return true;
+    } catch { onToast(t("error.generic")); return false; }
   }
 
   async function restoreAssessments(previous: Assessment[]) {

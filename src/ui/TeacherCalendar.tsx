@@ -29,6 +29,11 @@ export default function TeacherCalendar({ classData, setClassData, isDemo, langu
   const today = classData.frozenToday ?? todayIso();
   const calendar: Calendar = { today, holidays: classData.holidays, noticeDays: classData.noticeDays };
   const days = useMemo(() => monthDays(month), [month]);
+  const calendarWeeks = useMemo(() => {
+    const weeks: string[][] = [];
+    for (let index = 0; index < days.length; index += 7) weeks.push(days.slice(index, index + 7));
+    return weeks;
+  }, [days]);
   const agendaWeeks = useMemo(() => {
     const grouped = new Map<string, string[]>();
     for (const date of days) {
@@ -157,20 +162,22 @@ export default function TeacherCalendar({ classData, setClassData, isDemo, langu
         <div className="calendar-legend"><span><i className="legend-dot legend-clear" />{t("weather.clear")}</span><span><i className="legend-dot legend-cloudy" />{t("weather.cloudy")}</span><span><i className="legend-dot legend-storm" />{t("weather.storm")}</span></div>
       </div>
       <div className="calendar-grid" role="grid" aria-labelledby="month-title">
-        {weekdayLabels(language).map((label) => <div key={label} className="calendar-weekday" role="columnheader">{label}</div>)}
-        {days.map((date) => {
+        <div className="calendar-week-row" role="row">{weekdayLabels(language).map((label, index) => <div key={label} className="calendar-weekday" role="columnheader" aria-colindex={index + 1}>{label}</div>)}</div>
+        {calendarWeeks.map((week, weekIndex) => <div className="calendar-week-row" role="row" key={`${month}-${weekIndex}`}>
+        {week.map((date) => {
           const inMonth = date.slice(0, 7) === month.slice(0, 7);
           const dateAssessments = assessmentsByDate.get(date) ?? [];
           const load = loads.get(date) ?? 0;
           const isHoliday = classData.holidays.includes(date);
           const weekend = new Date(`${date}T00:00:00Z`).getUTCDay() % 6 === 0;
           const state: Weather = load >= 4 || dateAssessments.length >= 2 ? "storm" : load >= 2.5 ? "cloudy" : "clear";
-          return <div className={`calendar-cell ${inMonth ? "" : "outside-month"} ${date === today ? "is-today" : ""} ${weekend ? "is-weekend" : ""} ${isHoliday ? "is-holiday" : ""}`} role="gridcell" key={date} aria-label={`${formatDate(date, language, { weekday: "long", day: "numeric", month: "long" })}${dateAssessments.length ? `, ${dateAssessments.length} ${t("calendar.testsCount", { count: dateAssessments.length })}` : ""}`}>
+          return <div className={`calendar-cell ${inMonth ? "" : "outside-month"} ${date === today ? "is-today" : ""} ${weekend ? "is-weekend" : ""} ${isHoliday ? "is-holiday" : ""}`} role="gridcell" key={date}>
             <div className="calendar-cell-top"><button className="calendar-date" type="button" aria-label={`${t("calendar.add")}: ${formatDate(date, language)}`} onClick={() => openNew(date)}>{new Date(`${date}T00:00:00Z`).getUTCDate()}</button>{isHoliday ? <span className="cell-special">{t("calendar.holiday")}</span> : weekend ? <span className="cell-special">{t("calendar.weekend")}</span> : null}</div>
             {dateAssessments.length > 0 && <div className="calendar-assessments">{dateAssessments.map((assessment) => <button type="button" className={`assessment-pill ${assessment.locked ? "is-locked" : ""}`} key={assessment.id} onClick={() => openEdit(assessment)} title={`${assessment.subject} · ${formatDate(assessment.date, language)}${assessment.locked ? ` · ${t("add.locked")}` : ""}`}><span>{assessment.locked && <Icon name="lock" size={12} />}{assessment.subject}</span></button>)}</div>}
             <div className={`cell-load is-${state}`}><span className="load-dot" aria-hidden="true" /><span>{t("calendar.studyHours", { hours: trimHours(load) })}</span><span className="visually-hidden">{t(`weather.${state}`)}</span></div>
           </div>;
         })}
+        </div>)}
       </div>
       <div className="calendar-agenda" aria-labelledby="month-title">
         {agendaWeeks.map(({ monday, dates: weekDates }) => <section className="agenda-week" key={monday} aria-labelledby={`agenda-week-${monday}`}>

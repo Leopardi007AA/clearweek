@@ -103,7 +103,7 @@ export default function App() {
 
   useEffect(() => {
     const titleKey = route.kind === "landing" ? "nav.home" : route.kind === "create" ? "create.title" : route.kind === "student" ? "nav.student" : route.kind === "notFound" ? "notfound.title" : "nav.calendar";
-    document.title = `${t(titleKey)} · Clearweek`;
+    document.title = `Clearweek — ${t(titleKey)}`;
   }, [route.kind, t]);
 
   useEffect(() => {

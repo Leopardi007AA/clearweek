@@ -1,4 +1,6 @@
-# Anonymous interview notes — template
+# Anonymous interview notes — reusable blank template
+
+This file is intentionally blank and reusable. Do not fill it with identifiable participant information or commit raw notes. The anonymized project summary is in `docs/research.md`.
 
 Do not enter names, school names, identifiable class details, contacts, grades, or other personal information. Do not record audio or video. Ask explicit permission for each quote intended for publication.
 

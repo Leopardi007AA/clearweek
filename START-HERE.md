@@ -1,25 +1,29 @@
-# Clearweek starter kit
+# Clearweek — developer start
 
-This folder is the skeleton of the GitHub repository. It is already tested:
+Clearweek is a working React, TypeScript, and Vite web app. Run the checks from the repository root:
 
+```bash
+npm ci
+npm test                 # 55 automated tests
+npm run typecheck
+npm run simulate         # reproducible simulation, seed 42
+npm run build
 ```
-npm install
-npx vitest run          # 30 tests: engine, local data API, i18n and the SQL schema on a real Postgres
-npx tsx scripts/simulate.ts   # reproducible simulation (seed 42), ~15 seconds
-```
+
+The SQL-schema tests use PGlite, an in-memory PostgreSQL-compatible database. They do not replace a live Supabase deployment check. The latest results and production status are recorded in `docs/COMPLETION_STATUS.md`.
 
 | Folder / file | Owner | What it is |
 | --- | --- | --- |
-| `src/engine/engine.ts` | C | The scheduling brain. Pure functions, no dependencies. |
-| `src/data/types.ts`, `src/data/api.local.ts` | C | The ONLY way the UI touches data. Local version works with no backend. |
-| `supabase/schema.sql` | C | Database + security, one paste in the Supabase SQL Editor. |
-| `tests/` , `scripts/simulate.ts` | C | Proof that it works (tests) and numbers for the video (simulation). |
-| `src/i18n/en.json`, `it.json` | D | Every UI string, in English and Italian, same keys (a test checks it). |
-| `.github/workflows/test.yml` | A | GitHub runs the tests on every Pull Request. |
-| `.github/workflows/keepalive.yml` | A | Daily ping so the free Supabase project does not pause (needs 2 secrets). |
-| `src/styles/tokens.css` | B | Colours, type, spacing. Contrast measured. |
-| `content/demo-class.json` | D | The fictional class used in the demo and the video. |
-| `.env.example` | C | Names of the two public Supabase values. |
-| `LICENSE` | A | MIT. |
+| `src/engine/engine.ts` | C | Deterministic scheduling, scores, forecasts, suggestions, and optimization. |
+| `src/data/` | C | Local and optional Supabase data adapters. |
+| `supabase/schema.sql` | C | Database schema, row-level security, and RPC functions. |
+| `tests/`, `scripts/simulate.ts` | C | Automated tests and reproducible simulation. |
+| `src/i18n/en.json`, `it.json` | D | English and Italian interface strings; tests check key parity. |
+| `.github/workflows/test.yml` | A | Runs tests and typecheck on pushes and pull requests. |
+| `.github/workflows/keepalive.yml` | A | Scheduled Supabase ping; requires repository secrets and valid project configuration. |
+| `src/styles/tokens.css` | B | Color, typography, and spacing tokens. Accessibility results are summarized in `docs/COMPLETION_STATUS.md`. |
+| `content/demo-class.json` | D | Fictional class used by the demo. |
+| `.env.example` | C | Safe names and examples for public Supabase configuration; values are intentionally nonfunctional. |
+| `LICENSE` | A | MIT License. |
 
-Rules: nobody edits files owned by someone else without asking in the group chat. Everybody works on a branch and opens a Pull Request.
+Repository changes should follow the team's branch and review process. Never commit `.env` files, Supabase secret keys, or service-role keys.

@@ -119,7 +119,7 @@ export default function AddAssessmentDialog({ open, onClose, onSave, onDelete, c
 
       <section className="live-check" aria-labelledby="live-check-title" aria-live="polite">
         <div className="live-check-heading"><div><p className="eyebrow">{t("add.checkTitle")}</p><h3 id="live-check-title">{lightText}</h3></div>
-          <span className={`traffic-light is-${currentLight}`} aria-label={lightText}><span aria-hidden="true">{currentLight === "green" ? "✓" : currentLight === "amber" ? "!" : "×"}</span></span>
+          <span className={`traffic-light is-${currentLight}`} role="img" aria-label={lightText}><span aria-hidden="true">{currentLight === "green" ? "✓" : currentLight === "amber" ? "!" : "×"}</span></span>
         </div>
         <p>{sameDayText} · {t("check.peak", { h: niceHours(currentFact?.peak ?? 0) })}</p>
         <div className="live-weather"><span>{t("add.weekForecast")}</span><WeatherBadge weather={selectedWeekWeather} language={language} small /></div>

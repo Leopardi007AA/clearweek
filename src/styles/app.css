@@ -364,13 +364,21 @@ button { color: inherit; }
   .calendar-cell { min-height: 92px; padding: 5px; }
   .assessment-pill { font-size: .6rem; }
   .cell-load { font-size: .54rem; }
+  .calendar-grid { display: none; }
+  .calendar-agenda { display: flex; flex-direction: column; gap: 12px; }
+}
+@media (min-width: 641px) and (max-width: 800px) {
+  .site-header { flex-wrap: wrap; gap: 8px 20px; padding-block: 9px; }
+  .main-nav { order: 3; width: 100%; justify-content: center; gap: 28px; margin-right: 0; }
+  .main-nav a { flex: 0 0 auto; min-height: 44px; white-space: nowrap; }
+  .header-tools { margin-left: auto; }
 }
 @media (max-width: 640px) {
   .site-header { min-height: 65px; flex-wrap: wrap; gap: 6px 12px; padding: max(9px, env(safe-area-inset-top)) 16px 9px; }
   .brand { min-height: 44px; }
   .brand img { width: 124px; }
   .main-nav { order: 3; width: 100%; justify-content: center; gap: 22px; }
-  .main-nav a { display: flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; padding: 5px 6px; font-size: .875rem; }
+  .main-nav a { display: flex; flex: 0 0 auto; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; padding: 5px 6px; font-size: .875rem; white-space: nowrap; }
   .header-tools { gap: 6px; margin-left: auto; }
   .header-role { display: none; }
   .theme-control { gap: 2px; }
@@ -479,14 +487,14 @@ button { color: inherit; }
 }
 @media (max-width: 380px) {
   .header-tools { gap: 4px; }
-  .theme-control select { max-width: 65px; }
-  .forecast-card { min-height: 118px; }
-  .weather-badge { font-size: 14px; }
+  .theme-control select { max-width: 80px; }
+  .forecast-cards { grid-template-columns: 1fr; gap: 8px; }
+  .forecast-card { min-height: 68px; flex-direction: row; align-items: center; gap: 8px; }
 }
 
 /* Readability and touch targets from the responsive guide */
 .brand { min-height: 44px; }
-.main-nav a { display: flex; min-width: 44px; min-height: 44px; align-items: center; }
+.main-nav a { display: flex; flex: 0 0 auto; min-width: 44px; min-height: 44px; align-items: center; white-space: nowrap; }
 .header-role, .header-locale, .theme-control select { min-height: 44px; font-size: 14px; }
 .header-locale { min-width: 44px; }
 .icon-button { width: 44px; height: 44px; flex: 0 0 44px; }

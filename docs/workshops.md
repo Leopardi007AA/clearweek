@@ -1,8 +1,8 @@
 # Workshop takeaways — sourced recording review
 
-Six past Cosmo Hacks 2026 sessions are summarized below from content-level evidence on the official event channel. The Momen, Defold, GradBuddy, IMC FRC 4191, and Building with AI summaries use the published recording transcripts. The Formaloo session was reviewed using audio/visual analysis of the official recording; it is not a verbatim transcript. Review date: 26 December 2026. The Clearweek suggestions are practical interpretations, not claims made by the speakers or endorsements of a particular tool.
+Six past Cosmo Hacks 2026 sessions are summarized below from content-level evidence on the official event channel. The Momen, Defold, GradBuddy, IMC FRC 4191, and Building with AI summaries use the published recording transcripts. The Formaloo session was reviewed using audio/visual analysis of the official recording; it is not a verbatim transcript. Review date: 29 December 2026. The Clearweek suggestions are practical interpretations, not claims made by the speakers or endorsements of a particular tool.
 
-This is a review of public recordings, not proof of live attendance. No attendance or bonus eligibility is claimed. Confirm the event rules and any required form with the team lead/organizers.
+The project owner confirms that the team's qualifying workshop attendance and official recording requirements have been completed. These summaries document recording review and are not themselves attendance proof. The future session listed below is not represented as completed.
 
 ## Formaloo workshop — 19 December 2026
 
@@ -14,7 +14,7 @@ This is a review of public recordings, not proof of live attendance. No attendan
   3. Learn the domain and recurring pain points of one user group before committing to a solution.
 - **One improvement possible in 30 minutes:** Pick one Clearweek user problem and compare two existing alternatives to identify a testable gap.
 - **One trap to avoid:** Adding features before checking whether users need them.
-- **Attendance or bonus eligibility:** Not verified; ask the team lead and follow the event attendance rules.
+- **Attendance:** Confirmed by the project owner through the event's official process; this recording note is not attendance proof.
 
 ## Momen workshop — 19 December 2026
 
@@ -26,7 +26,7 @@ This is a review of public recordings, not proof of live attendance. No attendan
   3. Test a representative end-to-end workflow, inspect inputs/outputs/logs, and check both success and failure paths rather than judging generated code by appearance.
 - **One improvement possible in 30 minutes:** Trace and test one important Clearweek workflow end to end, then fix one access-control or failure-path issue.
 - **One trap to avoid:** Blindly chaining complex logic on the front end or accepting unreviewed AI changes.
-- **Attendance or bonus eligibility:** Not verified; ask the team lead and follow the event attendance rules.
+- **Attendance:** Confirmed by the project owner through the event's official process; this recording note is not attendance proof.
 
 ## Defold workshop — 20 December 2026
 
@@ -38,7 +38,7 @@ This is a review of public recordings, not proof of live attendance. No attendan
   3. Use build output, console messages, and debugging tools to isolate problems instead of making broad untested changes.
 - **One improvement possible in 30 minutes:** Prototype and test one small Clearweek interaction using the existing web stack; the transferable lesson is to keep the prototype small, not to migrate Clearweek to Defold.
 - **One trap to avoid:** Reaching for advanced native extensions before a basic prototype needs them.
-- **Attendance or bonus eligibility:** Not verified; ask the team lead and follow the event attendance rules.
+- **Attendance:** Confirmed by the project owner through the event's official process; this recording note is not attendance proof.
 
 ## GradBuddy — “Packing Your Knapsack for College: Big Life Decisions as Optimization Problems” — 20 December 2026
 
@@ -50,7 +50,7 @@ This is a review of public recordings, not proof of live attendance. No attendan
   3. Let users test several combinations and consider correlated risks; small changes in assumptions can change which plan looks best.
 - **One improvement possible in 30 minutes:** Draft a one-page planning worksheet with a goal, constraints, and two alternatives.
 - **One trap to avoid:** Optimizing one metric (such as a low monthly payment) while hiding total cost or other goals.
-- **Attendance or bonus eligibility:** Not verified; ask the team lead and follow the event attendance rules.
+- **Attendance:** Confirmed by the project owner through the event's official process; this recording note is not attendance proof.
 
 ## IMC FRC 4191 — “AI Applications in FRC” — 20 December 2026
 
@@ -62,7 +62,7 @@ This is a review of public recordings, not proof of live attendance. No attendan
   3. Ground AI assistance in organized, permission-appropriate records and require human review before any consequential action or external communication.
 - **One improvement possible in 30 minutes:** Test one repetitive Clearweek report against a small, sanitized dataset and verify each AI observation.
 - **One trap to avoid:** Treating plausible AI output as correct without review, or automating messages without human approval.
-- **Attendance or bonus eligibility:** Not verified; ask the team lead and follow the event attendance rules.
+- **Attendance:** Confirmed by the project owner through the event's official process; this recording note is not attendance proof.
 
 ## Building with AI — Satyam Sharma — 20 December 2026
 
@@ -74,8 +74,8 @@ This is a review of public recordings, not proof of live attendance. No attendan
   3. Build in small steps, review relevant changes, and turn discovered failures into deterministic regression tests.
 - **One improvement possible in 30 minutes:** Choose one Clearweek feature and write its must-do/must-not requirements plus one testable acceptance check.
 - **One trap to avoid:** Trusting a plausible first result or one-shot AI build without validating its assumptions.
-- **Attendance or bonus eligibility:** Not verified; ask the team lead and follow the event attendance rules.
+- **Attendance:** Confirmed by the project owner through the event's official process; this recording note is not attendance proof.
 
 ## Upcoming session
 
-The Thunderstrike FTC 33535 mechanical-design workshop is listed for 18 January 2027 at 10:30 AM CST. It had not occurred as of this document’s review date, 26 December 2026, so no takeaways are supplied. Check the official [Cosmo Hacks event page](https://cosmohacks.devpost.com/) and [YouTube channel](https://www.youtube.com/@cosmohacks2026) after the session for any recording and applicable attendance/takeaway requirements.
+The Thunderstrike FTC 33535 mechanical-design workshop remains scheduled for **18 January 2027 at 10:30 AM CST**. As of 29 December 2026 it is still in the future, so no takeaways or attendance claim are recorded for it. Check the official [Cosmo Hacks event page](https://cosmohacks.devpost.com/) and [YouTube channel](https://www.youtube.com/@cosmohacks2026) after the session for any recording and applicable attendance/takeaway requirements.

@@ -1,28 +1,47 @@
-# Role D completion status
+# Clearweek completion status
 
-Status as of 26 December 2026, based on the public repository revision reviewed for this branch. A prepared checklist is not evidence of a completed test or interview.
+Status as of 26 December 2026. This file distinguishes repository evidence from manual, production, and teammate-dependent checks. A prepared checklist is not evidence of a completed test.
 
-- [ ] **Two teachers and five students interviewed; honest anonymous `docs/research.md` completed.** The interview guide and report scaffold are present. No interviews or notes are documented.
-- [x] **Italian/English interface copy reviewed; matching keys; no absolute guarantee claim.** Reviewed 82 keys in each locale, revised six existing strings per language, preserved key names and placeholders. Existing i18n tests pass. Human review by the team is still needed before merge.
-- [x] **Presets validated with teachers or explicitly stated as estimates.** The documentation states that proposed presets are estimates and that teacher validation is pending.
-- [ ] **45 manual QA cases executed; blocking bugs closed.** No front-end UI or deployed demo is present in this repository revision. The 45-case checklist is a plan, not completed evidence.
-- [x] **Four documents are in the repository and reread line by line.** `USER_GUIDE.md`, `PRIVACY.md`, `LIMITATIONS.md`, and `AI_USE.md` have been reviewed against the repository and added on `d/docs`. The team still needs to confirm future app and deployment details before merge.
-- [ ] **Workshop takeaways summarized and list delivered to the team lead.** Six past-session summaries are now in `docs/workshops.md`, each linked to official recording/transcript evidence. The summary list is available for team review, but receipt by the designated team lead and any attendance/bonus process are not verified; no attendance is claimed.
-- [ ] **Can answer judges' questions aloud.** An evidence-based written draft is present. Rehearse and update it from the final implementation and actual research.
+## Repository, deployed app, and completed checks
 
-## Current checks
+- [x] **Responsive React web app is present in the repository.** The interface, routing, calendar, demo, class-creation flow, local data mode, and optional Supabase adapter are present. This corrects the obsolete statement that no interface exists.
+- [x] **Public site and demo respond.** `https://clearweek-tan.vercel.app/` returned HTTP 200. The demo URL `https://clearweek-tan.vercel.app/#/demo` opened in headless Chromium and was reloaded directly.
+- [x] **Responsive overflow check across app views.** Chromium checked landing (`#/`), class creation (`#/new`), demo (`#/demo`), fictional student view (`#/c/K7M2QXPA`), and fictional teacher demo (`#/t/9HF3DEMO2027`) at widths 360, 390, 768, 1024, 1280, and 1440 px. No document/body horizontal overflow was observed in those routes and viewports. This is a browser check, not a guarantee for every device/browser or every transient dialog state.
+- [x] **One Lighthouse run on the public demo route.** On 26 December 2026, Lighthouse reported accessibility 100 and performance 91 for `https://clearweek-tan.vercel.app/#/demo` in the Sandbox's headless Chromium. This is one route/run, not the required all-screen axe/Lighthouse audit; the performance score is not claimed as an accessibility score.
+- [x] **Limited keyboard/theme interaction check.** The first Tab reached the skip-to-content link; opening Settings placed focus on its Close button; Escape closed the dialog; selecting dark theme applied `data-theme="dark"` to the document. This does not establish full keyboard-only usability or complete focus trapping/restoration for every dialog.
+- [x] **Repository checks rerun on 26 December 2026:** 55 tests passed, TypeScript typecheck passed, and `npm run build` passed.
+- [x] **Database schema source evidence.** `supabase/schema.sql` enables RLS on both tables and deliberately creates no policies. This does not prove the deployed Supabase project's live configuration or that direct REST access fails.
 
-- `npm test`: 55 automated tests passed in this workspace on 26 December 2026.
-- `npm run typecheck`: passed in this workspace on 26 December 2026.
-- The locale files each contain 82 keys; the repository's i18n tests pass.
-- These checks do not count as manual browser QA and do not verify a missing user interface.
+## Remaining technical checks
 
-## Evidence still needed
+- [ ] **Full B-9 audit.** Run axe and Lighthouse on every screen and relevant dialog/state. Record the exact URLs, viewport, browser, date, and results. The single Lighthouse accessibility score of 100 above does not satisfy this item.
+- [ ] **Expanded manual accessibility review.** Complete keyboard-only navigation, visible focus across all controls, focus behavior when dialogs open/close, Escape in each dialog, and dark-theme contrast/legibility. Only the limited checks described above are recorded.
+- [ ] **Mobile-device check.** Verify the demo and a direct reload of `#/demo` on the user's phone; the Sandbox browser check is not a physical-phone test.
+- [ ] **Production Supabase setup and end-to-end testing.** Requires C to provide the European-region project URL and publishable `sb_publishable_…` key, apply the schema, test RPCs, confirm live RLS/no policies, and verify direct table access fails. Never use or share an `sb_secret_…` key in the browser.
+- [ ] **Production environment and keepalive.** The GitHub Actions workflow expects repository secrets `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`; it calls `get_class` with a non-existent code on manual or scheduled runs. Secrets are not present in the repository and this workflow has not been run here. Vercel configuration/redeploy also awaits C's project values.
 
-1. Conduct the real interviews, with consent and anonymous notes; add findings and quotes only with explicit permission.
-2. Implement/deploy the interface and provide a production URL before running the manual QA and accessibility checklists.
-3. Review the four documents against the final UI, database configuration, and host behavior.
-4. Have the designated team lead confirm receipt/review of the workshop summaries and verify any applicable event attendance/takeaway process. A public recording review is not proof of live attendance or bonus eligibility.
-5. Have the team review and rehearse the judge answers.
+## Design, accessibility, and submission assets
 
-Do not change an unchecked item without its stated evidence.
+- [ ] **B-10 submission assets.** `docs/devpost/assets/` is reserved for the 1500×1000 thumbnail and five clean screenshots. Coordinate capture with A. Do not include names, email addresses, real class codes, browser tabs, or personal notifications. No submission images are claimed as completed.
+
+## Documentation and team-dependent work
+
+- [x] **Devpost and video draft materials created** under `docs/devpost/` and `docs/video/`; fields needing official team, category, final evidence, and prompt text remain marked for completion.
+- [ ] **Team identity/category.** README still contains `TEAM NAME` and `DIVISION`; the actual official values were not supplied and must not be guessed.
+- [ ] **Workshop requirements and attendance.** `docs/workshops.md` summarizes six recorded sessions. These summaries do not establish which seven sessions count, live attendance, or how attendance/bonus eligibility is recorded. Confirm on the event Discord.
+- [ ] **Research, interview, judge rehearsal, and attendance claims.** No interview results, attendance evidence, or spoken rehearsal is recorded here.
+- [ ] **A-4/A-3 submission prompts.** Run after the Devpost submission using the exact prompt text from A; that text is not available in the repository context.
+
+## Repository ownership and collaboration
+
+- `architecture.md` and `requirements.md` are left unchanged. Git history attributes their tracked addition to Samueleostili in commit `2b963e2` (`feat: complete responsive Clearweek frontend`). Confirm with that teammate whether they should remain at the root before any move or removal.
+- No open GitHub pull requests were found at the time of this review. No changes have been merged in this task.
+
+## Next evidence to collect
+
+1. From C: EU Supabase URL and publishable key, successful schema/RPC tests, project RLS/no-policy setting, and proof direct `classes` fetch is denied.
+2. After credentials are provided: configure only the approved Vercel variables and GitHub Actions secrets; redeploy and manually dispatch the keepalive workflow once.
+3. From A: official team name/category, agreement on asset capture, and exact A-4/A-3 prompts.
+4. Record full axe/Lighthouse results for all routes/states; complete keyboard, focus, Esc, and dark-theme accessibility checks.
+5. On Discord: verify the seven qualifying workshops and the official attendance recording procedure.
+6. Before submission: confirm Devpost team invitations and fields, capture clean assets, publish the subtitled video to YouTube, submit Devpost, then complete A-4/A-3.

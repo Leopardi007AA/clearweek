@@ -93,7 +93,7 @@ See [`docs/results.md`](docs/results.md) for the full output, method, and chart.
 
 ## AI use
 
-Manus has been used as an AI coding assistant on this project. The repository does not yet include `docs/AI_USE.md`, so the team's review process and each member's code-explanation responsibilities have not been documented there. The team should complete that declaration before presenting the project.
+Manus has been used as an AI coding and project-support assistant on Clearweek. See [`docs/AI_USE.md`](docs/AI_USE.md) for the current disclosure and the team's remaining review responsibilities. Each teammate should confirm that the disclosure accurately covers their own contributions before submission.
 
 ## Limitations
 
@@ -107,7 +107,7 @@ Manus has been used as an AI coding assistant on this project. The repository do
 - The simulation uses fictional classes and random schedules. It does not measure real schools.
 - Shared Supabase mode depends on the configured project and service availability. The local demo data does not require Supabase.
 
-A dedicated `docs/LIMITATIONS.md` has not yet been added.
+See [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) for the detailed limitations.
 
 ## Team and license
 

@@ -1,69 +1,34 @@
 # Limitations — Clearweek
 
-The points below describe the repository reviewed on 26 December 2026.
-
-The user interface is not present in this repository, so UI behavior and production status remain unverified.
+This document describes the current Clearweek repository and web app as of 29 December 2026. It records product limits, not a legal privacy notice or an independent security certification.
 
 ## Scheduling model
 
-Study hours are estimates supplied for each assessment, not measured student workload.
-
-The engine spreads those hours evenly over the requested number of preparation days.
-
-Preparation days count calendar days, not only school days.
-
-Candidate assessment dates skip weekends and listed holidays.
-
-A score sums squared daily study loads and adds 8 for each pair of tests on the same date.
-
-The optimizer uses greedy single moves and stops when it finds no further move that lowers the score.
-
-It is deterministic for a given input but is not guaranteed to find a global optimum.
-
-It does not move locked assessments and limits candidate dates to 14 days from the original date.
-
-It does not account for homework, teacher availability, rooms, trips, or school-specific rules.
-
-Forecast thresholds are fixed engine constants, not a measure of a student's feelings.
+- Study hours are estimates entered for each assessment; they are not measurements of an individual student's workload.
+- The engine spreads study hours evenly over the requested preparation days. Preparation days count calendar days, not only school days.
+- Candidate assessment dates skip weekends and listed holidays, respect the class notice period, and remain within 14 days of the original date.
+- A schedule score sums squared daily study loads and adds 8 points for every pair of tests on the same date. Lower scores mean a more balanced schedule under this model.
+- The optimizer is deterministic and greedy. It stops when it finds no single move that lowers the score; it is not guaranteed to find a global optimum.
+- Locked assessments do not move. The model does not account for all other homework, teacher availability, rooms, trips, or school-specific rules.
+- Forecast thresholds are fixed engine constants, not a measure of a student's feelings.
 
 ## Defaults and example data
 
-The engine accepts study hours and preparation-day spread as assessment inputs.
+The engine accepts study hours and preparation-day spread as inputs. The interface includes assessment presets, but their values are estimates, not measurements. The fictional demo class is stored in `content/demo-class.json`.
 
-This repository does not yet contain the interface that would apply the proposed assessment presets.
-
-The team guide proposes defaults of 2/2, 4/3, 6/4, and 8/7 hours/days for four assessment types.
-
-Those values are estimates, not measurements, and have not been validated in documented teacher interviews.
-
-The demo class is fictional and stored in `content/demo-class.json`.
-
-Its score change from 74 to 25.33 after three moves is reproducible from the checked-in engine and demo data.
-
-The 500-class scenarios in `docs/results.md` use seed 42 and are simulated, not measured in schools.
+The demo score change from 74 to 25.33 after three moves is reproducible from the checked-in engine and demo data. The 500-class scenarios in `docs/results.md` use seed 42 and are simulations, not measurements from schools.
 
 ## Access and storage
 
-Student codes have 8 hexadecimal characters; teacher codes have 12 in the Supabase schema.
+- Local mode stores class data in the current browser's `localStorage`; it does not synchronize across devices.
+- Supabase is optional and supports shared classes through the configured project. Availability depends on that project and its service plan.
+- The app uses separate student and teacher access codes. A student code is read-only; anyone with a teacher code can edit assessments and should keep it private.
+- The codes are access links, not personal accounts. They can theoretically be guessed; the current design has no rate-limiting mechanism.
+- The data API can delete an assessment but does not implement deletion of an entire class.
+- The fictional demo does not require Supabase. Do not place real names, emails, grades, or sensitive information in class labels or assessment subjects.
 
-No rate-limiting mechanism is defined in this repository, so code guessing is a theoretical risk.
+## Testing and evidence
 
-A teacher code permits editing assessments and should be kept private.
+The repository includes a React/TypeScript interface, scheduling engine, local and optional Supabase data adapters, SQL schema, tests, documentation, and reproducible simulation material. On 29 December 2026, the test suite passed 55 tests, TypeScript typecheck passed, and the Vite production build completed. The build emitted a non-blocking notice about mixed static and dynamic imports of `src/ui/pages.tsx`; it did not fail.
 
-Local mode uses browser `localStorage` and does not synchronize across devices.
-
-Supabase is optional. Availability, backups, and inactivity-pause behavior depend on the deployed project and plan.
-
-The data API can delete an assessment but does not implement deletion of a class.
-
-## Product and testing status
-
-The repository contains no front-end interface, deployment URL, or end-to-end browser tests at this revision.
-
-On 26 December 2026, `npm test` passed 55 automated tests and `npm run typecheck` passed in this workspace.
-
-These checks do not establish that a user-facing app works.
-
-No manual device, browser, screen-reader, contrast, or production-site tests are recorded here.
-
-English and Italian localization files exist; this does not verify locale switching in a running interface.
+The production site is deployed on Vercel. Browser emulation and manual checks are recorded in `docs/COMPLETION_STATUS.md` and `docs/QA_CHECKLIST.md`. The team-reported completion of manual checks is not an independent third-party certification. Shared Supabase mode also depends on the configured project; do not infer service availability from the local demo.

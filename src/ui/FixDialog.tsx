@@ -6,7 +6,7 @@ import { Button, Modal, WeatherBadge } from "./components";
 import { Icon } from "./icons";
 import { formatDate, formatHours, nextThreeSchoolWeeks } from "./utils";
 
-type Props = { open: boolean; onClose: () => void; classData: ClassData; language: Language; t: (key: string, vars?: Record<string, string | number>) => string; onApply: (assessments: Assessment[]) => Promise<void> };
+type Props = { open: boolean; onClose: () => void; classData: ClassData; language: Language; t: (key: string, vars?: Record<string, string | number>) => string; onApply: (assessments: Assessment[]) => Promise<boolean> };
 
 function scoreLabel(value: number, language: Language): string {
   const rounded = Number.isInteger(value) ? String(value) : value.toFixed(2).replace(/0$/, "").replace(/\.$/, "");
@@ -49,6 +49,7 @@ function highestDay(list: Assessment[], dates: string[]) {
 }
 
 export default function FixDialog({ open, onClose, classData, language, t, onApply }: Props) {
+  const [applying, setApplying] = useState(false);
   const calendar: Calendar = { today: classData.frozenToday ?? new Date().toISOString().slice(0, 10), holidays: classData.holidays, noticeDays: classData.noticeDays };
   const result = useMemo(() => optimize(classData.assessments, calendar), [classData.assessments, calendar.today, calendar.noticeDays, classData.holidays]);
   const range = useMemo(() => getRange(classData.assessments), [classData.assessments]);
@@ -117,6 +118,6 @@ export default function FixDialog({ open, onClose, classData, language, t, onApp
         <p className="chart-alt-text">{chartDescription}</p>
       </section>
     </>}
-    <div className="dialog-actions"><span className="action-spacer" /><Button type="button" variant="quiet" onClick={onClose}>{t("add.cancel")}</Button>{result.moves.length > 0 && <Button type="button" variant="primary" onClick={async () => { await onApply(result.assessments); onClose(); }}>{t("fix.apply")}</Button>}</div>
+    <div className="dialog-actions"><span className="action-spacer" /><Button type="button" variant="quiet" onClick={onClose}>{t("add.cancel")}</Button>{result.moves.length > 0 && <Button type="button" variant="primary" disabled={applying} onClick={async () => { setApplying(true); try { if (await onApply(result.assessments)) onClose(); } finally { setApplying(false); } }}>{applying ? t("common.loading") : t("fix.apply")}</Button>}</div>
   </Modal>;
 }

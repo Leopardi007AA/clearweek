@@ -7,19 +7,16 @@ A 27 May 2026 report by Open, based on a Skuola.net Observatory survey, describe
 
 Sources: [Open, 27 May 2026](https://www.open.online/2026/05/27/maturandi-studio-notte-maggio-dati-video/) · [La Tecnica della Scuola, 29 September 2026](https://www.tecnicadellascuola.it/compiti-assegnati-entro-il-termine-delle-lezioni-no-a-inserimenti-sul-registro-elettronico-nel-pomeriggio-pubblicata-circolare-di-valditara)
 
-## What Clearweek is designed to do
+## What the web app does
 
-The product plan is to let teachers and students:
+The [Clearweek web app](https://clearweek-tan.vercel.app/) is deployed on Vercel. The landing page links to an interactive demo and the class-creation form.
 
-- See a weekly workload forecast: clear, cloudy, or storm.
-- Get an instant traffic light when choosing a test date.
-- Compare up to three alternative dates with plain-language reasons.
-- Use **Fix my month** to find a calmer schedule.
-- Open a read-only student view with a day-by-day study plan.
-- Export tests and study-plan entries as an `.ics` calendar file.
-- Use a class without creating personal accounts or entering personal data.
+- The teacher calendar shows a monthly schedule, weekly workload forecasts, and daily study hours. Teachers can add, edit, lock, and remove assessments, set holidays and notice days, and use **Fix my month** to find a less crowded schedule.
+- Class creation generates separate teacher and student links. The teacher link can edit the calendar; the student link opens a read-only view.
+- The student view shows a 14-day study plan and lets students export calendar entries as an `.ics` file or share the view.
+- The interface supports Italian and English, with automatic, light, and dark themes.
 
-The repository currently contains the scheduling engine, data layer, Supabase schema, demo data, tests, and simulation. The user-facing web app has not yet been added, so the features above are product goals and are not available on a deployed site yet.
+The demo uses fictional class data. In local mode, class data is stored in the browser. Sharing data across devices requires a configured Supabase project.
 
 ## How the model works
 
@@ -33,9 +30,9 @@ The engine is deterministic: the same input produces the same result. Its optimi
 
 ## Try it
 
-- **Live site:** Not deployed yet. The frontend is not present in the repository.
-- **Demo class data:** [`content/demo-class.json`](content/demo-class.json). This is fictional test data, not an interactive demo.
-- **Interactive demo link:** Planned; no demo URL is available yet.
+- **Live site:** [clearweek-tan.vercel.app](https://clearweek-tan.vercel.app/)
+- **Interactive demo:** [Open the sample calendar](https://clearweek-tan.vercel.app/#/demo). It uses fictional class data.
+- **Demo data file:** [`content/demo-class.json`](content/demo-class.json).
 
 ## Run the repository locally
 
@@ -43,17 +40,21 @@ Requirements: Node.js and npm.
 
 ```bash
 npm install
+npm run dev
 npm test
 npm run typecheck
 npm run simulate
+npm run build
 ```
 
-The current `package.json` does not define `npm run dev` or `npm run build`. Those commands will be available when the frontend is added. `npm test` runs the automated test suite. `npm run simulate` reproduces the seeded simulation in [`docs/results.md`](docs/results.md).
+`npm run dev` starts the Vite development server. `npm test` runs the automated test suite. `npm run typecheck` checks TypeScript without emitting files. `npm run simulate` reproduces the seeded simulation in [`docs/results.md`](docs/results.md). `npm run build` creates the production bundle in `dist/`.
 
 ## Technology and repository layout
 
-The current kit uses TypeScript, Vitest, and `@supabase/supabase-js`. The frontend stack planned by the team is Vite, React, and TypeScript; it has not yet been integrated.
+The app uses React, TypeScript, and Vite. Vitest runs the tests, and `@supabase/supabase-js` supports the optional shared-data mode.
 
+- `src/ui/` — React pages, calendar, dialogs, routing, and interface components.
+- `src/styles/` — application styles.
 - `src/engine/` — deterministic scheduling, scoring, forecasts, suggestions, and optimization.
 - `src/data/` — shared data interface, local implementation, Supabase implementation, and mode selection.
 - `src/i18n/` — Italian and English translation files.
@@ -96,7 +97,7 @@ Manus has been used as an AI coding assistant on this project. The repository do
 
 ## Limitations
 
-- The frontend and interactive demo are not yet in this repository, so product workflows cannot currently be used in a browser.
+- Local mode stores class data in the current browser and does not synchronize it across devices. Shared use requires Supabase configuration.
 - The optimizer uses a greedy search and does not guarantee the globally best schedule.
 - Study hours and test presets are estimates, not measurements of individual students.
 - Study spread counts calendar days, not only school days.

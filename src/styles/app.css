@@ -505,3 +505,70 @@ button { color: inherit; }
 .assessment-pill { min-height: 44px; font-size: 14px; }
 .header-role, .site-footer, .eyebrow, .hero-privacy, .demo-label, .preview-date, .weather-badge, .weather-small, .preview-after, .preview-note, .step-number, .field label, .field > span, .field small, .privacy-note, .share-warning, .teacher-warning, .share-privacy-note, .share-link-input, .check-field, .inline-note, .notice-warning, .live-check > p, .live-weather, .section-label > span, .suggestion-main p, .suggestion-empty, .form-error, .confirm-panel h3, .created-panel > p, .share-code-card label, .teacher-overview article > div > span, .teacher-overview strong small, .forecast-caption, .forecast-strip-card > span:first-child, .calendar-legend, .calendar-weekday, .cell-special, .cell-load, .load-bar-item, .teacher-footer-actions, .comparison-card > span:not(.eyebrow), .calm-count, .affected-week, .move-list li, .locked-label, .chart-legend, .chart-alt-text, .student-class-name, .student-today-card ul, .student-today-card > p:not(.eyebrow), .student-calm-card > p:last-child, .plan-period, .study-day-date strong, .heavy-pill, .study-day-details li, .study-day-details p, .study-day-total > span, .study-day-total strong, .not-found-page p:not(.eyebrow), .toast { font-size: 14px; }
 dialog.modal :where(p, span, small, li, label, button, input, select, textarea) { font-size: 14px; }
+
+
+/* Precision and containment pass: prevent intrinsic content from escaping cards. */
+.header-tools, .header-locale, .settings-button { flex-shrink: 0; }
+.theme-control select { width: 124px; max-width: none; }
+.forecast-preview, .forecast-card, .preview-topline, .student-page *, .teacher-page *, .modal-body * { min-width: 0; }
+.weather-badge { width: fit-content; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.weather-badge > span { min-width: 0; }
+.preview-topline > div { min-width: 0; }
+.demo-label { max-width: min(200px, 42%); overflow-wrap: anywhere; }
+.calendar-heading { min-width: 0; }
+.calendar-class-title { min-width: 0; }
+.calendar-class-title h1 { overflow-wrap: anywhere; }
+.cell-load { min-width: 0; max-width: 100%; flex-wrap: wrap; white-space: normal; overflow-wrap: anywhere; }
+.create-date-list li { min-width: 0; flex-wrap: wrap; }
+.create-date-list time { min-width: 0; overflow-wrap: anywhere; }
+.study-day-details, .study-day-date, .study-day-total { min-width: 0; }
+.study-day-details li, .student-today-card li, .test-today, .day-tests { min-width: 0; overflow-wrap: anywhere; }
+.heavy-pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.move-list li { grid-template-columns: minmax(0, 1fr) auto auto auto; min-width: 0; }
+.move-subject { min-width: 0; overflow-wrap: anywhere; }
+.chart-legend { flex-wrap: wrap; }
+.comparison-card { min-width: 0; overflow-wrap: anywhere; }
+.dialog-actions { min-width: 0; flex-wrap: wrap; }
+
+@media (max-width: 1100px) {
+  .calendar-grid { display: none; }
+  .calendar-agenda { display: flex; flex-direction: column; gap: 12px; }
+}
+@media (max-width: 900px) {
+  .calendar-heading { align-items: stretch; flex-direction: column; gap: 14px; }
+  .calendar-actions { justify-content: flex-start; }
+  .student-summary-grid { grid-template-columns: minmax(0, 1fr); }
+  .study-day { grid-template-columns: minmax(0, 1fr) auto; }
+}
+@media (max-width: 640px) {
+  .theme-control select { width: 92px; }
+  .assessment-form > .dialog-actions > .btn-danger { flex-basis: 100%; }
+  .forecast-cards { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .forecast-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 66px; gap: 5px 10px; padding: 10px 12px; }
+  .forecast-card .preview-date { grid-column: 1; overflow-wrap: anywhere; }
+  .forecast-card .weather-badge { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+  .forecast-card .preview-after { grid-column: 1; grid-row: 2; justify-self: start; }
+  .preview-topline { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .preview-topline .demo-label { max-width: 100%; font-size: 12px; }
+  .forecast-strip-card { min-width: 0; }
+  .move-list li, .move-list li.locked-move { grid-template-columns: minmax(0, 1fr) auto !important; gap: 5px 8px; }
+  .move-list li > :nth-child(3), .move-list li > :nth-child(4) { grid-column: 2; }
+  .move-subject { grid-row: 1 / span 2; }
+  .comparison-grid { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .comparison-card { padding: 10px; }
+  .comparison-card .eyebrow { overflow-wrap: anywhere; }
+  .settings-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 400px) {
+  .theme-control { display: flex; }
+  .main-nav { gap: clamp(6px, 3vw, 14px); flex-wrap: wrap; }
+  .comparison-grid { grid-template-columns: minmax(0, 1fr); }
+  .comparison-arrow { justify-self: center; transform: rotate(90deg); }
+  .comparison-card { min-height: 100px; }
+}
+@media (max-width: 360px) {
+  .theme-control { display: none; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-danger { color: #fca5a5; }
+}

@@ -21,7 +21,7 @@
 
 ## Changes based on feedback
 
-- **Change (pending verification in repo):** Strengthened the warning banner next to the teacher edit link in the sharing view and kept the student link strictly read-only.
+- **Change (implemented; code-verified):** The sharing view displays a warning beside the teacher edit link (`src/ui/ShareDialog.tsx`, `role="alert"`); the student view is read-only. This confirms the current implementation, not that the change alone produced a measured research outcome.
 - **Preset check:** Logged teacher discussion on default study-hour presets (treated as editable estimates, not measurements).
 
 ## Sintesi in italiano (5 righe)
@@ -29,5 +29,5 @@
 1. Interviste completate: 2 docenti e 5 studenti.
 2. Temi emersi: sovrapposizione delle verifiche, assenza di visibilità preventiva, chiarezza della metafora meteo e dubbi sul link docente.
 3. Feedback sui preset: le ore preimpostate sono state trattate come stime modificabili, non come misure validate.
-4. Modifiche ipotizzate: maggiore evidenza dell'avviso sul link modificabile per i docenti.
+4. Modifica verificata nel codice: avviso vicino al link docente modificabile e vista studente in sola lettura.
 5. Limiti del campione: campione minuscolo e non statistico.

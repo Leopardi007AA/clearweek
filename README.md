@@ -111,7 +111,7 @@ See [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) for the detailed limitations.
 
 ## Team and license
 
-**Team:** TEAM NAME
-**Division:** DIVISION
+**Team:** Clearweek
+**Division:** Middle/High School
 
 This project is licensed under the MIT License. See [`LICENSE`](LICENSE).

@@ -35,6 +35,7 @@ export default function AddAssessmentDialog({ open, onClose, onSave, onDelete, c
   const [spread, setSpread] = useState(assessment?.spread ?? 3);
   const [locked, setLocked] = useState(assessment?.locked ?? false);
   const [noticeConfirmed, setNoticeConfirmed] = useState(false);
+  const [calendarDateConfirmed, setCalendarDateConfirmed] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
@@ -46,6 +47,7 @@ export default function AddAssessmentDialog({ open, onClose, onSave, onDelete, c
     setSpread(assessment?.spread ?? 3);
     setLocked(assessment?.locked ?? false);
     setNoticeConfirmed(false);
+    setCalendarDateConfirmed(false);
     setDeleteConfirm(false);
     setError("");
   }, [open, assessment, initialDate, classData.frozenToday]);
@@ -60,6 +62,9 @@ export default function AddAssessmentDialog({ open, onClose, onSave, onDelete, c
   const selectedWeekWeather = date ? weekForecast([...others, { ...draft, date }], mondayOf(date)) : "clear";
   const earliest = addDays(today, classData.noticeDays);
   const noticeWarning = date < earliest;
+  const dateDay = date ? new Date(`${date}T00:00:00Z`).getUTCDay() : -1;
+  const weekendWarning = dateDay === 0 || dateDay === 6;
+  const holidayWarning = Boolean(date && classData.holidays.includes(date));
   const sameDayText = currentFact?.sameDay === 0 ? t("check.none") : currentFact?.sameDay === 1 ? t("check.one") : t("check.many", { n: currentFact?.sameDay ?? 0 });
   const lightText = t(`light.${currentLight}`);
 
@@ -76,6 +81,7 @@ export default function AddAssessmentDialog({ open, onClose, onSave, onDelete, c
       setError(t("error.generic")); return;
     }
     if (noticeWarning && !noticeConfirmed) return;
+    if ((weekendWarning || holidayWarning) && !calendarDateConfirmed) return;
     const ok = await onSave({ ...(assessment?.id ? { id: assessment.id } : {}), subject: subject.trim(), date, hours: Number(hours), spread: Number(spread), locked }, currentLight);
     if (ok) onClose();
   };
@@ -93,7 +99,7 @@ export default function AddAssessmentDialog({ open, onClose, onSave, onDelete, c
       </Field>
       <div className="form-two-col">
         <Field htmlFor="assessment-date" label={t("add.date")}>
-          <input id="assessment-date" type="date" value={date} required onChange={(event) => { setDate(event.target.value); setNoticeConfirmed(false); }} />
+          <input id="assessment-date" type="date" value={date} required onChange={(event) => { setDate(event.target.value); setNoticeConfirmed(false); setCalendarDateConfirmed(false); }} />
         </Field>
         <Field htmlFor="assessment-type" label={t("add.type")}>
           <select id="assessment-type" value={kind} onChange={(event) => applyPreset(event.target.value)}>
@@ -117,6 +123,12 @@ export default function AddAssessmentDialog({ open, onClose, onSave, onDelete, c
         <label className="check-field"><input type="checkbox" checked={noticeConfirmed} onChange={(event) => setNoticeConfirmed(event.target.checked)} /><span>{t("add.confirmNotice")}</span></label>
       </div>}
 
+      {(weekendWarning || holidayWarning) && <div className="notice-warning" role="alert">
+        {weekendWarning && <p>{t("add.weekendWarning")}</p>}
+        {holidayWarning && <p>{t("add.holidayWarning")}</p>}
+        <label className="check-field"><input type="checkbox" checked={calendarDateConfirmed} onChange={(event) => setCalendarDateConfirmed(event.target.checked)} /><span>{t("add.confirmCalendarDate")}</span></label>
+      </div>}
+
       <section className="live-check" aria-labelledby="live-check-title" aria-live="polite">
         <div className="live-check-heading"><div><p className="eyebrow">{t("add.checkTitle")}</p><h3 id="live-check-title">{lightText}</h3></div>
           <span className={`traffic-light is-${currentLight}`} role="img" aria-label={lightText}><span aria-hidden="true">{currentLight === "green" ? "✓" : currentLight === "amber" ? "!" : "×"}</span></span>
@@ -133,7 +145,7 @@ export default function AddAssessmentDialog({ open, onClose, onSave, onDelete, c
             const reason = t("suggest.item", { date: formatDate(suggestion.date, language), clash: suggestion.sameDay === 0 ? t("check.none") : suggestion.sameDay === 1 ? t("check.one") : t("check.many", { n: suggestion.sameDay }), h: niceHours(suggestion.peak), hWanted: niceHours(currentFact?.peak ?? 0) });
             return <article className="suggestion-card" key={suggestion.date}>
               <div className="suggestion-main"><WeatherBadge weather={suggestionLight === "green" ? "clear" : suggestionLight === "amber" ? "cloudy" : "storm"} language={language} small /><strong>{formatDate(suggestion.date, language, { weekday: "short", day: "numeric", month: "short" })}</strong><p>{reason}</p></div>
-              <Button type="button" variant="quiet" onClick={() => { setDate(suggestion.date); setNoticeConfirmed(false); }}>{t("suggest.use")}</Button>
+              <Button type="button" variant="quiet" onClick={() => { setDate(suggestion.date); setNoticeConfirmed(false); setCalendarDateConfirmed(false); }}>{t("suggest.use")}</Button>
             </article>;
           })}
         </div>}

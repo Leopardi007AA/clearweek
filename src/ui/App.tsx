@@ -40,9 +40,9 @@ function Header({ route, language, theme, onLanguage, onTheme, onSettings, t }: 
         <Icon name={theme === "dark" ? "moon" : "sun"} size={16} />
         <span className="visually-hidden">{t("settings.theme")}</span>
         <select aria-label={t("settings.theme")} value={theme} onChange={(event) => onTheme(event.target.value as Theme)}>
-          <option value="auto">{t("settings.theme.auto")}</option>
-          <option value="light">{t("settings.theme.light")}</option>
-          <option value="dark">{t("settings.theme.dark")}</option>
+          <option value="auto">Auto</option>
+          <option value="light">{language === "it" ? "Chiaro" : "Light"}</option>
+          <option value="dark">{language === "it" ? "Scuro" : "Dark"}</option>
         </select>
       </label>
       <button className="icon-button settings-button" type="button" aria-label={t("nav.settings")} onClick={onSettings}><Icon name="settings" /></button>

@@ -9,8 +9,8 @@ Clearweek
 A weather forecast for your school week.
 
 ## Team and category
-- **Team name:** [OFFICIAL TEAM NAME — confirm with A]
-- **Hackathon category/track:** [OFFICIAL CATEGORY — confirm with A]
+- **Team name:** Clearweek
+- **Hackathon category/track:** School (middle/high school)
 - **Team members:** [Invite and verify all teammates in Devpost]
 
 ## Inspiration

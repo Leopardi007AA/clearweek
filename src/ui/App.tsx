@@ -6,13 +6,13 @@ import { Icon } from "./icons";
 import { initialLanguage, initialTheme, persistLanguage, persistTheme, translate, type Language, type Theme } from "./i18n";
 import { navigate, parseRoute, type Route } from "./router";
 import { todayIso } from "./utils";
+import { LandingPage } from "./pages";
 
 const TeacherCalendar = lazy(() => import("./TeacherCalendar"));
-const { LandingPage, CreateClassPage, StudentPage, NotFoundPage } = lazyPageModules();
+const { CreateClassPage, StudentPage, NotFoundPage } = lazyPageModules();
 
 function lazyPageModules() {
   return {
-    LandingPage: lazy(() => import("./pages").then((module) => ({ default: module.LandingPage }))),
     CreateClassPage: lazy(() => import("./pages").then((module) => ({ default: module.CreateClassPage }))),
     StudentPage: lazy(() => import("./pages").then((module) => ({ default: module.StudentPage }))),
     NotFoundPage: lazy(() => import("./pages").then((module) => ({ default: module.NotFoundPage }))),
@@ -35,7 +35,7 @@ function Header({ route, language, theme, onLanguage, onTheme, onSettings, t }: 
     </nav>
     <div className="header-tools">
       {isClass && <span className="header-role">{t(route.kind === "student" ? "nav.student" : "nav.teacher")}</span>}
-      <button className="header-locale" type="button" onClick={() => onLanguage(language === "it" ? "en" : "it")} aria-label={language === "it" ? "Switch language to English" : "Cambia lingua in italiano"}>{language.toUpperCase()}</button>
+      <button className="header-locale" type="button" onClick={() => onLanguage(language === "it" ? "en" : "it")} aria-label={language === "it" ? "IT — Switch language to English" : "EN — Cambia lingua in italiano"}>{language.toUpperCase()}</button>
       <label className="theme-control">
         <Icon name={theme === "dark" ? "moon" : "sun"} size={16} />
         <span className="visually-hidden">{t("settings.theme")}</span>

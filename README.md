@@ -93,7 +93,7 @@ See [`docs/results.md`](docs/results.md) for the full output, method, and chart.
 
 ## AI use
 
-Manus has been used as an AI coding and project-support assistant on Clearweek. See [`docs/AI_USE.md`](docs/AI_USE.md) for the current disclosure and the team's remaining review responsibilities. Each teammate should confirm that the disclosure accurately covers their own contributions before submission.
+Manus has been used as an AI coding and project-support assistant on Clearweek. The project team reviewed the disclosure and confirmed it for submission. See [`docs/AI_USE.md`](docs/AI_USE.md) for the scope of assistance and the team's responsibility for the final work.
 
 ## Limitations
 

@@ -1,55 +1,15 @@
 # AI use — Clearweek
 
-The project guide permits AI tools and asks the team to disclose their use and understand the resulting work.
+Manus, an AI assistant, has been used as a project-support and coding tool on Clearweek. Its documented contributions include repository review, implementation and refinement of interface copy, drafting and updating project documentation, and preparation of QA, research, workshop, and judge-question materials. Manus was also used to assist with the website and repository changes described in the project's commit history. This disclosure is about work on the Clearweek project, not only one isolated task.
 
-## Assistance in this contribution
+The repository and available contributor history do not establish whether every earlier code, test, design, model decision, simulation input, or media asset was created with or without AI assistance. This file therefore does not claim that Manus—or any other AI—was used for every project contribution. Before submission, each teammate must add or correct disclosures for their own work so that the final statement accurately covers the whole project.
 
-Manus, an AI assistant, was used in this task to inspect the public repository and review its source files.
+## Human responsibility and review
 
-Manus suggested changes to wording in the English and Italian localization files.
+The team remains responsible for the problem definition, product behavior, scheduling model, thresholds, database and security decisions, user research, results, and submission claims. Team members must review AI-assisted code and text, verify factual claims against project evidence, and be able to explain the work they submit. AI-generated material must not be presented as user research, participant quotations, workshop attendance, test results, or accessibility evidence unless those claims have been independently established.
 
-Manus drafted documentation for the user flow, privacy, limitations, AI use, research, workshops, judge Q&A, and test checklists.
+## Verification and current limits
 
-The changes in this branch are limited to `src/i18n/en.json`, `src/i18n/it.json`, and files under `docs/`.
+The repository currently contains a React and TypeScript interface, deterministic scheduling engine, local and optional Supabase data adapters, tests, documentation, and simulation materials. The existence of those artifacts does not by itself identify which contributor or tool produced each part. Automated tests, typecheck, and build results should be recorded with the date and commit on which they are rerun; they are not substitutes for human review or manual QA.
 
-The revised interface copy removes an absolute outcome claim and makes the class-label privacy warning more specific.
-
-The documentation describes code behavior where inspected and labels missing app features and research as incomplete.
-
-## Existing project code
-
-The available repository and its commit history do not establish whether AI tools were used for earlier code, tests, design decisions, or simulation results.
-
-This document makes no claim about those earlier contributions.
-
-The project team should add its own accurate disclosure before submission.
-
-## Human decisions and review
-
-The project team remains responsible for the problem definition and intended product behavior.
-
-The team owns the scheduling model, thresholds, data and security design, and product decisions.
-
-Team members are responsible for interview consent, anonymous research notes, and accurate reporting.
-
-The team must run final QA and decide whether the product is ready for submission.
-
-A human teammate must review this documentation and the localization changes before merging.
-
-Each contributor should be able to explain the code and wording they submit.
-
-## Verification
-
-The existing automated test suite passed 55 tests in this workspace on 26 December 2026.
-
-The TypeScript typecheck also passed on that date.
-
-These checks do not replace a human review of the changes.
-
-They do not verify a completed interface, because the interface is not present in this repository revision.
-
-No interview findings, participant quotations, workshop attendance, manual test outcomes, or accessibility results were generated for this contribution.
-
-Before hackathon submission, update this file if the team used AI for other code, tests, designs, research summaries, or media.
-
-Keep the disclosure aligned with the actual work and commit history.
+No claim of live workshop attendance, interviews, mobile-device testing, current axe/Lighthouse scores, or production Supabase security verification is made by this disclosure. Update this document before submission with the team's confirmed tool-use details, including any AI assistance used for design, code, tests, research summaries, images, audio, or video.

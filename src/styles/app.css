@@ -572,3 +572,16 @@ dialog.modal :where(p, span, small, li, label, button, input, select, textarea) 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .btn-danger { color: #fca5a5; }
 }
+
+/* Header layout requested: direct controls on desktop; Settings entry on mobile. */
+.brand img { width: 170px; }
+.header-locale, .theme-control { display: none; }
+.settings-button { display: inline-grid; }
+@media (min-width: 641px) {
+  .header-locale { display: block; }
+  .theme-control { display: flex; }
+  .settings-button { display: none; }
+}
+@media (max-width: 640px) {
+  .brand img { width: 142px; }
+}

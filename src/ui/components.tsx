@@ -10,7 +10,7 @@ export function Button({ variant = "secondary", icon, className = "", children, 
 
 export function Brand({ compact = false }: { compact?: boolean }) {
   return <a className={`brand ${compact ? "brand-compact" : ""}`} href="#/" aria-label="Clearweek — Home">
-    <img src="/logo.svg" alt="Clearweek" />
+    <img src="/logo.svg" alt="Clearweek" width={154} height={37} />
   </a>;
 }
 
@@ -24,15 +24,30 @@ export function WeatherBadge({ weather, language, small = false }: { weather: We
 
 export function Modal({ open, titleId, title, onClose, children, className = "" }: { open: boolean; titleId: string; title: string; onClose: () => void; children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-    return () => { if (dialog.open) dialog.close(); };
+    if (open && !dialog.open) {
+      returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      dialog.showModal();
+    } else if (!open && dialog.open) {
+      dialog.close();
+      const target = returnFocusRef.current;
+      window.requestAnimationFrame(() => { if (target?.isConnected) target.focus(); });
+    }
   }, [open]);
-  if (!open) return null;
-  return <dialog ref={ref} className={`modal ${className}`} aria-labelledby={titleId} onCancel={(event) => { event.preventDefault(); onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+  return <dialog ref={ref} className={`modal ${className}`} aria-labelledby={titleId} onCancel={(event) => { event.preventDefault(); onClose(); }} onKeyDown={(event) => {
+    if (event.key !== "Tab") return;
+    const dialog = ref.current;
+    if (!dialog) return;
+    const focusable = Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (!first || !last) { event.preventDefault(); dialog.focus(); return; }
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="modal-head">
       <h2 id={titleId}>{title}</h2>
       <button className="icon-button" type="button" aria-label="Close" onClick={onClose}><Icon name="close" /></button>

@@ -65,13 +65,14 @@ export default function TeacherCalendar({ classData, setClassData, isDemo, langu
 
   async function persistAssessment(input: AssessmentInput, result: Light): Promise<boolean> {
     setBusy(true);
-    const id = input.id ?? (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `assessment-${Date.now()}`);
-    const item: Assessment = { ...input, id };
     try {
       if (isDemo) {
+        const id = input.id ?? (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `assessment-${Date.now()}`);
+        const item: Assessment = { ...input, id };
         setClassData((current) => current ? { ...current, assessments: input.id ? current.assessments.map((a) => a.id === input.id ? item : a) : [...current.assessments, item] } : current);
       } else {
-        await dataApi.saveAssessment(classData.teacherCode ?? "", item);
+        // New records must omit id so the RPC receives p_id = null and inserts.
+        await dataApi.saveAssessment(classData.teacherCode ?? "", input);
         const updated = await dataApi.getClass(classData.teacherCode ?? "");
         if (!updated) throw new Error("CLASS_NOT_FOUND");
         setClassData(updated);

@@ -1,58 +1,35 @@
-# User guide — Clearweek (planned flow)
+# Clearweek user guide
 
-> **Status:** Draft, not a guide to a released app.
->
-> The repository revision reviewed on 26 December 2026 contains the scheduling engine, data adapters, database schema, tests, demo data, and localization strings.
->
-> It does not contain a user interface or a deployed app URL.
->
-> The steps below describe the intended flow in the project guide and localization files.
->
-> Confirm every button label and step against the finished interface before release.
+Clearweek is a web app for viewing and planning a class assessment calendar. The live app is at [clearweek-tan.vercel.app](https://clearweek-tan.vercel.app/); the interactive demo is at [clearweek-tan.vercel.app/#/demo](https://clearweek-tan.vercel.app/#/demo).
+
+## Try the demo
+
+1. Open the demo from the landing page or use the direct demo link.
+2. The sample class is fictional. Changes in demo mode are not saved.
+3. Review the monthly calendar, weekly forecast, and estimated study load.
+4. Switch language or theme in Settings on mobile. On desktop, the language and theme controls appear directly in the header.
 
 ## For teachers
 
-1. Start from the landing page. The intended demo action is **Try the demo class**.
-2. The demo data are fictional and should not contain real student information.
-3. To create a class, use **Create a class** and enter a class label.
-4. Do not use a person's name or other identifying information as the class label.
-5. Share the student code only with people who should read the class schedule.
-6. Keep the teacher code private. In the Supabase design, it grants edit access.
-7. To open an existing class, use **Join with a code** and **Open class**.
-8. A student code is intended for read-only access; a teacher code is intended for editing.
-9. Add an assessment using **Add a test**, if the final interface provides that control.
-10. Enter a subject, date, study-hour estimate, and number of preparation days.
-11. The engine spreads study hours evenly over the requested preparation days.
-12. It then calculates the daily study load and a score for the schedule.
-13. Review the forecast and traffic light for a proposed assessment date.
-14. The forecast labels in the localization files are **Clear**, **Cloudy**, and **Storm**.
-15. Review up to three suggested dates and their score explanations.
-16. Suggestions are outputs of the scheduling model, not guarantees that a date suits the class.
-17. Use **Fix my month** only after reviewing the proposed moves.
-18. The optimizer is greedy and is not guaranteed to find a global optimum.
-19. In the intended product, apply moves only after checking that locked assessments remain fixed.
+1. Choose **Create a class** and enter a fictional class label. Do not use a person's name or other identifying information.
+2. Keep the teacher access link private. It allows changes to the class calendar.
+3. Share the student link only with people who should view the schedule. It is read-only.
+4. Add an assessment with a subject, date, estimated study hours, and preparation-day spread.
+5. Review the forecast and traffic-light explanation for the proposed date. Clearweek can suggest up to three alternatives.
+6. Use **Fix my month** to review a proposed schedule with less concentrated workload. Locked assessments do not move; the optimizer is greedy and does not guarantee a global optimum.
+7. Review the changes before keeping them. The engine limits candidate dates to 14 days from an assessment's original date and skips weekends and listed holidays.
 
 ## For students
 
-1. Open the student code or read-only link shared by the teacher.
-2. Review the weekly forecast, if the final interface makes this view available.
-3. Review the day-by-day study plan, if it is present in the final interface.
-4. Study-hour values are estimates derived from teacher-entered inputs.
-5. They are not a prediction of the time a particular student will need.
-6. Use **Add to my calendar** only if the finished interface provides that control.
-7. The team must verify the calendar export before describing it as available.
-8. Share the class link only with people who should see the class schedule.
+1. Open the read-only student link shared by the teacher.
+2. Review the forecast and the day-by-day study plan for the next 14 days.
+3. Study-hour figures are estimates based on teacher-entered values; they do not predict an individual's personal study time.
+4. Use the calendar export or sharing control if available in the class view. Do not share the teacher link.
 
-## Before using real class information
+## Data and privacy
 
-The repository does not yet contain the interface, so none of these user steps has been tested in a running app.
+Clearweek does not require personal accounts. Local mode stores class data in the current browser and does not synchronize between devices. Cross-device class sharing uses the optional Supabase configuration. Do not enter names, emails, grades, or sensitive details in class labels or assessment subjects. Read `PRIVACY.md` and `LIMITATIONS.md` before using real class information.
 
-The data layer has a local-storage implementation and an optional Supabase implementation.
+## Supported behavior and limits
 
-Read `PRIVACY.md` and `LIMITATIONS.md` before entering real class information.
-
-Use fictional class labels and subjects in screenshots and demos.
-
-Do not enter students' names, emails, grades, or sensitive details.
-
-The team should replace this draft with steps verified against the deployed product.
+Study-hour estimates are spread over calendar days before an assessment. Forecast thresholds are fixed model rules, not a measurement of how students feel. The optimizer uses deterministic greedy moves, respects locked tests, and may not find the globally best schedule. It does not account for all real-world constraints such as other subjects' homework, teacher availability, rooms, or school rules.

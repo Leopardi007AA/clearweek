@@ -82,17 +82,10 @@ async function copyText(value: string, input?: HTMLInputElement | null): Promise
   }
 }
 
-function isIsoDate(value: string): boolean {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  if (!match) return false;
-  const year = Number(match[1]); const month = Number(match[2]); const day = Number(match[3]);
-  const parsed = new Date(Date.UTC(year, month - 1, day));
-  return parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day;
-}
-
 export function CreateClassPage({ language, t }: { language: Language; t: Translate }) {
   const [name, setName] = useState("");
-  const [holidayText, setHolidayText] = useState("");
+  const [holidayDate, setHolidayDate] = useState("");
+  const [holidays, setHolidays] = useState<string[]>([]);
   const [noticeDays, setNoticeDays] = useState(7);
   const [created, setCreated] = useState<Created | null>(null);
   const [busy, setBusy] = useState(false);
@@ -104,15 +97,22 @@ export function CreateClassPage({ language, t }: { language: Language; t: Transl
   const studentUrl = created ? `${window.location.origin}/#/c/${created.studentCode}` : "";
   const teacherUrl = created ? `${window.location.origin}/#/t/${created.teacherCode}` : "";
 
+  const addHoliday = () => {
+    if (!holidayDate || holidays.includes(holidayDate)) return;
+    setHolidays((current) => [...current, holidayDate].sort());
+    setHolidayDate("");
+  };
+
+  const removeHoliday = (date: string) => setHolidays((current) => current.filter((holiday) => holiday !== date));
+
   const submit = async (event: FormEvent) => {
     event.preventDefault(); setError(""); setBusy(true);
     try {
-      const holidays = [...new Set(holidayText.split(/[\n,;]+/).map((value) => value.trim()).filter(Boolean))];
-      if (holidays.some((date) => !isIsoDate(date))) throw new Error("invalid-date");
+      if (!name.trim()) { setError(t("create.nameError")); return; }
       const result = await dataApi.createClass(name.trim(), holidays, noticeDays);
       setCreated(result);
     } catch {
-      setError(t("error.generic"));
+      setError(t("create.submitError"));
     } finally { setBusy(false); }
   };
 
@@ -129,8 +129,19 @@ export function CreateClassPage({ language, t }: { language: Language; t: Transl
       </div>
       {!created ? <form className="create-form" onSubmit={submit}>
         <Field htmlFor="class-name" label={t("create.name")}><input id="class-name" value={name} maxLength={60} required onChange={(event) => setName(event.target.value)} autoComplete="off" /></Field>
-        <Field htmlFor="class-holidays" label={t("create.holidays")}><textarea id="class-holidays" rows={3} value={holidayText} onChange={(event) => setHolidayText(event.target.value)} placeholder={language === "it" ? "2027-01-06" : "2027-01-06"} /></Field>
-        <Field htmlFor="notice-days" label={t("create.noticeDays")}><input id="notice-days" type="number" min="0" max="30" value={noticeDays} onChange={(event) => setNoticeDays(Number(event.target.value))} /></Field>
+        <div className="field">
+          <label htmlFor="holiday-date">{t("create.noSchoolDays")}</label>
+          <div className="create-date-row">
+            <input id="holiday-date" type="date" value={holidayDate} onChange={(event) => setHolidayDate(event.target.value)} aria-describedby="no-school-days-hint" />
+            <Button type="button" variant="secondary" disabled={!holidayDate || holidays.includes(holidayDate)} onClick={addHoliday}>{t("create.addNoSchoolDay")}</Button>
+          </div>
+          <small id="no-school-days-hint">{t("create.noSchoolDaysHint")}</small>
+          {holidays.length > 0 && <ul className="create-date-list">{holidays.map((date) => <li key={date}>
+            <time dateTime={date}>{formatLongDate(date, language)}</time>
+            <button className="btn btn-quiet create-date-remove" type="button" aria-label={t("create.removeNoSchoolDay", { date: formatLongDate(date, language) })} onClick={() => removeHoliday(date)}>{t("settings.removeHoliday")}</button>
+          </li>)}</ul>}
+        </div>
+        <Field htmlFor="notice-days" label={t("create.noticeDays")} hint={t("create.noticeDaysHint")}><input id="notice-days" type="number" min="0" max="30" step="1" required value={noticeDays} onChange={(event) => setNoticeDays(Number(event.target.value))} /></Field>
         {error && <p className="form-error" role="alert">{error}</p>}
         <Button type="submit" variant="primary" disabled={busy}>{busy ? t("common.loading") : t("create.submit")}<Icon name="arrow-right" /></Button>
         <p className="privacy-note">{t("privacy.note")}</p>

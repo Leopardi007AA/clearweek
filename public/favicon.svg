@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="favicon-title">
+  <title id="favicon-title">Clearweek weather icon</title>
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="#4338CA"/>
+  <g aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3">
+      <path d="M32 10v4M32 31v4M17 24h4M43 24h4M21.4 13.4l2.8 2.8M39.8 29.8l2.8 2.8M42.6 13.4l-2.8 2.8"/>
+    </g>
+    <circle cx="32" cy="24" r="7.5" fill="#fff"/>
+    <path d="M15 40.5c0-4.7 3.6-8.2 8.2-8.2 1.1-4.2 4.9-7.1 9.5-7.1 5.3 0 9.5 4 9.9 9.1 3.8.5 6.6 3.5 6.6 7.2 0 4.1-3.3 7.4-7.4 7.4H23.4c-4.8 0-8.4-3.6-8.4-8.4Z" fill="#fff" stroke="#4338CA" stroke-linejoin="round" stroke-width="2.3"/>
+  </g>
+</svg>

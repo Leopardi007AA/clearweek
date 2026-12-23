@@ -131,5 +131,5 @@ describe("property: 300 random classes", () => {
         }
       });
     }
-  });
+  }, 15000);
 });

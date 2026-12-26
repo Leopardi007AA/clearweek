@@ -7,7 +7,7 @@ Status as of 26 December 2026, based on the public repository revision reviewed 
 - [x] **Presets validated with teachers or explicitly stated as estimates.** The documentation states that proposed presets are estimates and that teacher validation is pending.
 - [ ] **45 manual QA cases executed; blocking bugs closed.** No front-end UI or deployed demo is present in this repository revision. The 45-case checklist is a plan, not completed evidence.
 - [x] **Four documents are in the repository and reread line by line.** `USER_GUIDE.md`, `PRIVACY.md`, `LIMITATIONS.md`, and `AI_USE.md` have been reviewed against the repository and added on `d/docs`. The team still needs to confirm future app and deployment details before merge.
-- [ ] **Workshop takeaways summarized and list delivered to the team lead.** A template is present; no workshop recording, transcript, or personal notes were supplied.
+- [ ] **Workshop takeaways summarized and list delivered to the team lead.** Six past-session summaries are now in `docs/workshops.md`, each linked to official recording/transcript evidence. The summary list is available for team review, but receipt by the designated team lead and any attendance/bonus process are not verified; no attendance is claimed.
 - [ ] **Can answer judges' questions aloud.** An evidence-based written draft is present. Rehearse and update it from the final implementation and actual research.
 
 ## Current checks
@@ -22,7 +22,7 @@ Status as of 26 December 2026, based on the public repository revision reviewed 
 1. Conduct the real interviews, with consent and anonymous notes; add findings and quotes only with explicit permission.
 2. Implement/deploy the interface and provide a production URL before running the manual QA and accessibility checklists.
 3. Review the four documents against the final UI, database configuration, and host behavior.
-4. Review workshop recordings/notes and complete the event attendance/takeaway process.
+4. Have the designated team lead confirm receipt/review of the workshop summaries and verify any applicable event attendance/takeaway process. A public recording review is not proof of live attendance or bonus eligibility.
 5. Have the team review and rehearse the judge answers.
 
 Do not change an unchecked item without its stated evidence.

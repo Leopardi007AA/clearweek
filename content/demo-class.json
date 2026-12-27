@@ -1,0 +1,13 @@
+{
+  "name": "Demo class 3B (fictional)",
+  "frozenToday": "2027-01-11",
+  "noticeDays": 7,
+  "holidays": ["2027-01-01", "2027-01-06"],
+  "assessments": [
+    { "id": "math", "subject": "Math", "date": "2027-01-27", "hours": 6, "spread": 4, "locked": false },
+    { "id": "history", "subject": "History", "date": "2027-01-27", "hours": 4, "spread": 3, "locked": false },
+    { "id": "english", "subject": "English", "date": "2027-01-28", "hours": 3, "spread": 3, "locked": false },
+    { "id": "science", "subject": "Science", "date": "2027-01-29", "hours": 4, "spread": 4, "locked": false },
+    { "id": "italian", "subject": "Italian", "date": "2027-02-03", "hours": 4, "spread": 4, "locked": true }
+  ]
+}

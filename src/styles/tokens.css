@@ -1,0 +1,57 @@
+/* Clearweek design tokens. Every text/background pair below was measured: contrast >= 6.3:1 (WCAG AA needs 4.5). */
+:root {
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Poppins", "Inter", system-ui, sans-serif;
+
+  --paper: #f8fafc;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --brand: #4338ca;
+  --brand-ink: #ffffff;
+
+  --clear-bg: #d1fae5; --clear-ink: #065f46;
+  --cloudy-bg: #fef3c7; --cloudy-ink: #92400e;
+  --storm-bg: #fee2e2; --storm-ink: #991b1b;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px rgb(15 23 42 / 0.06);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* type scale (px): 12 14 16 20 28 40 */
+  --t-xs: 0.75rem; --t-sm: 0.875rem; --t-md: 1rem; --t-lg: 1.25rem; --t-xl: 1.75rem; --t-2xl: 2.5rem;
+  /* spacing scale (px): 4 8 12 16 24 32 48 */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0b1220; --card: #111a2e; --ink: #f1f5f9; --muted: #94a3b8; --line: #1e293b;
+    --brand: #a5b4fc; --brand-ink: #0b1220;
+    --clear-bg: #064e3b; --clear-ink: #a7f3d0;
+    --cloudy-bg: #78350f; --cloudy-ink: #fde68a;
+    --storm-bg: #7f1d1d; --storm-ink: #fecaca;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0b1220; --card: #111a2e; --ink: #f1f5f9; --muted: #94a3b8; --line: #1e293b;
+  --brand: #a5b4fc; --brand-ink: #0b1220;
+  --clear-bg: #064e3b; --clear-ink: #a7f3d0;
+  --cloudy-bg: #78350f; --cloudy-ink: #fde68a;
+  --storm-bg: #7f1d1d; --storm-ink: #fecaca;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--t-md); line-height: 1.55; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.2; }
+
+/* Weather states: ALWAYS an icon + a word + a colour (never colour alone). */
+.is-clear  { background: var(--clear-bg);  color: var(--clear-ink); }
+.is-cloudy { background: var(--cloudy-bg); color: var(--cloudy-ink); }
+.is-storm  { background: var(--storm-bg);  color: var(--storm-ink); }
+
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
